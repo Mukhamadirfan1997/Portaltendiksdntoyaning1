@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submenu Profil - Portal Tendik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="header-portal submenu-header">
+            <img src="images/Logosekolah.png" alt="Logo SDN TOYANING I" class="logo-sekolah">
+            <h1 id="profil-nama">Profil</h1>
+            <p id="profil-deskripsi">Menu dan Akses Cepat</p>
+        </div>
+
+        <!-- Container Menu Links -->
+        <div class="container-tombol" id="menu-container">
+            <!-- Menu items will be dynamically inserted here -->
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="qr-section">
+            <h2 class="qr-section-title">QR Code Profil</h2>
+            <div id="qr-display" class="qr-container">
+                <!-- QR code will be embedded here -->
+            </div>
+        </div>
+
+        <!-- Tombol Kembali -->
+        <a href="index.html" class="tombol-kembali">← Kembali ke Halaman Utama</a>
+    </div>
+
+    <!-- Modal Popup untuk Menu -->
+    <div id="menuModal" class="modal">
+        <div class="modal-konten">
+            <span class="tutup-modal">&times;</span>
+            <h2 id="modal-judul-menu"></h2>
+            <p id="modal-deskripsi-menu" style="color: #6c757d; margin-top: 10px; margin-bottom: 20px;"></p>
+
+            <div id="menu-qr-display" class="qr-container">
+                <!-- QR code akan ditampilkan di sini -->
+            </div>
+
+            <div class="modal-tombol-container">
+                <button id="tombolBukaTautan" class="tombol-aksi">Buka Tautan</button>
+                <button id="tombolTampilkanQR" class="tombol-aksi">Tampilkan QR Code</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data profil dan menu
+        const profilData = {
+            "cak-kin-qr": {
+                nama: "MOHAMMAD SHOLIKHIN",
+                deskripsi: "Operator Layanan Operasional",
+                foto: "images/MOHAMMAD SHOLIKHIN.JPG",
+                qrCode: "<a href='https://me-qr.com' border='0' style='cursor:pointer;display:block'><img src='https://storage2.me-qr.com/qr/276313202.png?v=1763188711' alt='Create qr code for free'></a><a href='https://me-qr.com' border='0' style='cursor:default;display:none'>Create qr code for free</a>",
+                menuItems: [
+                    {
+                        nama: "SKP 2025",
+                        deskripsi: "Laporan SKP Tahun 2025",
+                        url: "https://q.me-qr.com/l/DokumenSKP2025SHOLIKHIN",
+                        ikon: "📄"
+                    },
+                    {
+                        nama: "SKP 2026",
+                        deskripsi: "Laporan SKP Tahun 2026",
+                        url: "https://example.com/skp-2023",
+                        ikon: "📄"
+                    },
+                    {
+                        nama: "Profil Lengkap",
+                        deskripsi: "Lihat profil lengkap",
+                        url: "https://example.com/profil",
+                        ikon: "👤"
+                    },
+                    {
+                        nama: "Dokumen Lainnya",
+                        deskripsi: "Akses dokumen lainnya",
+                        url: "https://example.com/dokumen",
+                        ikon: "📁"
+                    }
+                ]
+            },
+            "irfan-qr": {
+                nama: "MUKHAMAD IRFAN",
+                deskripsi: "Pengadminitasi Perkantoran",
+                foto: "images/MUKHAMAD IRFAN.JPG",
+                qrCode: "<a href='https://me-qr.com' border='0' style='cursor:pointer;display:block'><img src='https://storage2.me-qr.com/qr/276312206.png?v=1763188498' alt='Create qr code for free'></a><a href='https://me-qr.com' border='0' style='cursor:default;display:none'>Create qr code for free</a>",
+                menuItems: [
+                    {
+                        nama: "SKP 2025",
+                        deskripsi: "Laporan SKP Tahun 2025",
+                        url: "https://q.me-qr.com/l/DokumenSKP2025Irfan",
+                        ikon: "📄"
+                    },
+                    {
+                        nama: "SKP 2026",
+                        deskripsi: "Laporan SKP Tahun 2026",
+                        url: "https://example.com/skp-2024-irfan",
+                        ikon: "📄"
+                    },
+                    {
+                        nama: "Profil Lengkap",
+                        deskripsi: "Lihat profil lengkap",
+                        url: "https://example.com/profil-irfan",
+                        ikon: "👤"
+                    },
+                    {
+                        nama: "Dokumen Lainnya",
+                        deskripsi: "Akses dokumen lainnya",
+                        url: "https://example.com/dokumen-irfan",
+                        ikon: "📁"
+                    }
+                ]
+            }
+        };
+
+        // Ambil parameter dari URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const qrId = urlParams.get('qrId') || urlParams.get('id');
+
+        // Tampilkan data profil
+        if (qrId && profilData[qrId]) {
+            const profil = profilData[qrId];
+
+            // Update header
+            document.getElementById('profil-nama').textContent = profil.nama;
+            document.getElementById('profil-deskripsi').textContent = profil.deskripsi;
+
+            // Tampilkan QR Code
+            document.getElementById('qr-display').innerHTML = profil.qrCode;
+
+            // Tampilkan menu items
+            const menuContainer = document.getElementById('menu-container');
+            profil.menuItems.forEach((item, index) => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'tombol-profil animated-button menu-item-clickable';
+                menuItem.setAttribute('data-url', item.url);
+                menuItem.setAttribute('data-nama', item.nama);
+                menuItem.setAttribute('data-deskripsi', item.deskripsi);
+                menuItem.innerHTML = `
+                    <div class="info-profil">
+                        <div class="ikon-dokumen">${item.ikon}</div>
+                        <div class="teks-profil">
+                            <p class="nama">${item.nama}</p>
+                            <p class="deskripsi">${item.deskripsi}</p>
+                        </div>
+                    </div>
+                    <span class="ikon-panah">→</span>
+                `;
+                menuContainer.appendChild(menuItem);
+            });
+
+            // Setup event listener untuk popup menu
+            setupMenuPopup();
+        } else {
+            // Jika tidak ada parameter, tampilkan pesan error
+            document.getElementById('profil-nama').textContent = 'Profil Tidak Ditemukan';
+            document.getElementById('profil-deskripsi').textContent = 'Silakan kembali ke halaman utama';
+            document.getElementById('menu-container').innerHTML = '<p style="text-align: center; color: #6c757d; padding: 20px;">Data profil tidak ditemukan.</p>';
+        }
+
+        // Fungsi untuk setup popup menu
+        function setupMenuPopup() {
+            const modal = document.getElementById("menuModal");
+            const closeModal = document.getElementsByClassName("tutup-modal")[0];
+            const tombolMenu = document.querySelectorAll(".menu-item-clickable");
+            const tombolBukaTautan = document.getElementById("tombolBukaTautan");
+            const tombolTampilkanQR = document.getElementById("tombolTampilkanQR");
+            const qrDisplay = document.getElementById("menu-qr-display");
+            const modalJudul = document.getElementById("modal-judul-menu");
+            const modalDeskripsi = document.getElementById("modal-deskripsi-menu");
+
+            let currentUrl = "";
+            let qrCodeGenerated = false;
+
+            // Fungsi untuk generate QR code dari URL
+            function generateQRCode(url) {
+                // Menggunakan API QR code generator
+                const qrSize = 300;
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&data=${encodeURIComponent(url)}`;
+                return `<img src="${qrUrl}" alt="QR Code" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">`;
+            }
+
+            // Tampilkan modal saat menu diklik
+            tombolMenu.forEach(button => {
+                button.addEventListener("click", function (e) {
+                    e.preventDefault();
+
+                    currentUrl = this.getAttribute("data-url");
+                    const namaMenu = this.getAttribute("data-nama");
+                    const deskripsiMenu = this.getAttribute("data-deskripsi");
+
+                    modalJudul.textContent = namaMenu;
+                    modalDeskripsi.textContent = deskripsiMenu;
+
+                    // Generate dan tampilkan QR code
+                    qrDisplay.innerHTML = generateQRCode(currentUrl);
+                    qrDisplay.style.display = 'none';
+                    qrCodeGenerated = true;
+                    tombolTampilkanQR.textContent = 'Tampilkan QR Code';
+
+                    modal.style.display = "block";
+                });
+            });
+
+            // Aksi Tombol Buka Tautan
+            tombolBukaTautan.addEventListener("click", function () {
+                if (currentUrl) {
+                    window.open(currentUrl, '_blank');
+                }
+            });
+
+            // Aksi Tombol Tampilkan/Sembunyikan QR Code
+            tombolTampilkanQR.addEventListener("click", function () {
+                if (qrDisplay.style.display === 'none' || qrDisplay.style.display === '') {
+                    qrDisplay.style.display = 'flex';
+                    this.textContent = 'Sembunyikan QR Code';
+                } else {
+                    qrDisplay.style.display = 'none';
+                    this.textContent = 'Tampilkan QR Code';
+                }
+            });
+
+            // Tutup modal
+            closeModal.onclick = function () {
+                modal.style.display = "none";
+            }
+
+            // Tutup modal jika klik di luar area
+            window.onclick = function (event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
