@@ -79,10 +79,10 @@
                         ikon: "👤"
                     },
                     {
-                        nama: "Dokumen Lainnya",
-                        deskripsi: "Akses dokumen lainnya",
-                        url: "https://example.com/dokumen",
-                        ikon: "📁"
+                        nama: "E-Jurnal",
+                        deskripsi: "Form pengisian e-jurnal harian",
+                        url: "e-jurnal.html",
+                        ikon: "📝"
                     }
                 ]
             },
@@ -111,10 +111,10 @@
                         ikon: "👤"
                     },
                     {
-                        nama: "Dokumen Lainnya",
-                        deskripsi: "Akses dokumen lainnya",
-                        url: "https://example.com/dokumen-irfan",
-                        ikon: "📁"
+                        nama: "E-Jurnal",
+                        deskripsi: "Form pengisian e-jurnal harian",
+                        url: "e-jurnal.html",
+                        ikon: "📝"
                     }
                 ]
             }
@@ -196,6 +196,12 @@
                     const namaMenu = this.getAttribute("data-nama");
                     const deskripsiMenu = this.getAttribute("data-deskripsi");
 
+                    // Jika URL adalah file lokal (tidak dimulai dengan http:// atau https://), navigasi langsung
+                    if (currentUrl && !currentUrl.startsWith('http://') && !currentUrl.startsWith('https://')) {
+                        window.location.href = currentUrl;
+                        return;
+                    }
+
                     modalJudul.textContent = namaMenu;
                     modalDeskripsi.textContent = deskripsiMenu;
 
@@ -212,7 +218,13 @@
             // Aksi Tombol Buka Tautan
             tombolBukaTautan.addEventListener("click", function () {
                 if (currentUrl) {
-                    window.open(currentUrl, '_blank');
+                    // Jika URL adalah link eksternal (http:// atau https://), buka di tab baru
+                    // Jika URL adalah link internal, buka di tab yang sama
+                    if (currentUrl.startsWith('http://') || currentUrl.startsWith('https://')) {
+                        window.open(currentUrl, '_blank');
+                    } else {
+                        window.location.href = currentUrl;
+                    }
                 }
             });
 

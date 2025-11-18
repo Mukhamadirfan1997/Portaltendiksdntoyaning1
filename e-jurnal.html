@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Jurnal - Portal Tendik</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styling khusus untuk halaman E-Jurnal */
+        .form-container {
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-title {
+            font-size: 1.5em;
+            color: #004d99;
+            margin: 0 0 20px 0;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #212529;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .data-container {
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px 20px;
+            margin-bottom: 25px;
+        }
+
+        .data-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .data-title {
+            font-size: 1.5em;
+            color: #004d99;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-container select,
+        .filter-container input {
+            padding: 10px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .filter-container input {
+            cursor: text;
+            min-width: 200px;
+        }
+
+        .filter-container select:focus,
+        .filter-container input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .btn-filter {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-filter:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-reset {
+            padding: 10px 20px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-reset:hover {
+            background-color: #5a6268;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        thead {
+            background-color: #004d99;
+            color: white;
+        }
+
+        th {
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 576px) {
+            .data-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-container {
+                width: 100%;
+            }
+
+            .filter-container select {
+                flex: 1;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            th,
+            td {
+                padding: 8px 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="header-portal submenu-header">
+            <img src="images/Logosekolah.png" alt="Logo SDN TOYANING I" class="logo-sekolah">
+            <h1>E-Jurnal</h1>
+            <p>Form Pengisian E-Jurnal Harian</p>
+        </div>
+
+        <!-- Form Input -->
+        <div class="form-container">
+            <h2 class="form-title">Tambah Data E-Jurnal</h2>
+            <div id="alert-container"></div>
+            <form id="jurnal-form">
+                <div class="form-group">
+                    <label for="nama">Nama *</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label for="nip">NIP *</label>
+                    <input type="text" id="nip" name="nip" placeholder="Masukkan NIP" required>
+                </div>
+                <div class="form-group">
+                    <label for="jabatan">Jabatan *</label>
+                    <input type="text" id="jabatan" name="jabatan" placeholder="Masukkan jabatan" required>
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Hari/Tanggal *</label>
+                    <input type="date" id="tanggal" name="tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label for="kegiatan">Kegiatan *</label>
+                    <textarea id="kegiatan" name="kegiatan" placeholder="Masukkan kegiatan yang dilakukan"
+                        required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="keterangan">Keterangan</label>
+                    <textarea id="keterangan" name="keterangan"
+                        placeholder="Masukkan keterangan tambahan (opsional)"></textarea>
+                </div>
+                <button type="submit" class="btn-submit" id="btn-submit">Simpan Data</button>
+            </form>
+        </div>
+
+        <!-- Data Table -->
+        <div class="data-container">
+            <div class="data-header">
+                <h2 class="data-title">Data E-Jurnal</h2>
+                <div class="filter-container">
+                    <input type="text" id="filter-nama" placeholder="Cari berdasarkan nama..." class="filter-input">
+                    <select id="filter-bulan">
+                        <option value="">Semua Bulan</option>
+                        <option value="01">Januari</option>
+                        <option value="02">Februari</option>
+                        <option value="03">Maret</option>
+                        <option value="04">April</option>
+                        <option value="05">Mei</option>
+                        <option value="06">Juni</option>
+                        <option value="07">Juli</option>
+                        <option value="08">Agustus</option>
+                        <option value="09">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                    <select id="filter-tahun">
+                        <option value="">Semua Tahun</option>
+                    </select>
+                    <button type="button" class="btn-filter" id="btn-filter">Filter</button>
+                    <button type="button" class="btn-reset" id="btn-reset">Reset</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <div id="loading-indicator" class="loading" style="display: none;">Memuat data...</div>
+                <table id="data-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>NIP</th>
+                            <th>Jabatan</th>
+                            <th>Hari/Tanggal</th>
+                            <th>Kegiatan</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                    </tbody>
+                </table>
+                <div id="no-data" class="no-data" style="display: none;">
+                    Tidak ada data untuk ditampilkan
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Kembali -->
+        <a href="javascript:history.back()" class="tombol-kembali">← Kembali</a>
+    </div>
+
+    <script>
+        // Konfigurasi Google Apps Script Web App URL
+        // GANTI URL_INI dengan URL Web App dari Google Apps Script setelah deployment
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzioFCOEodY8oVCVDqgqu6-HEFktEL2UaB7FpI53SMpP38TEmPS_P7cpx46Zakcy-Y/exec';
+
+        // Set tanggal default ke hari ini
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        // Populate tahun filter
+        const currentYear = new Date().getFullYear();
+        const tahunSelect = document.getElementById('filter-tahun');
+        for (let i = currentYear; i >= currentYear - 5; i--) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent = i;
+            if (i === currentYear) {
+                option.selected = true;
+            }
+            tahunSelect.appendChild(option);
+        }
+
+        // Fungsi untuk menampilkan alert
+        function showAlert(message, type = 'success') {
+            const alertContainer = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Fungsi untuk format tanggal
+        function formatTanggal(dateString) {
+            const date = new Date(dateString);
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        // Handle form submit
+        document.getElementById('jurnal-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btnSubmit = document.getElementById('btn-submit');
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Menyimpan...';
+
+            const formData = {
+                nama: document.getElementById('nama').value,
+                nip: document.getElementById('nip').value,
+                jabatan: document.getElementById('jabatan').value,
+                tanggal: document.getElementById('tanggal').value,
+                kegiatan: document.getElementById('kegiatan').value,
+                keterangan: document.getElementById('keterangan').value
+            };
+
+            try {
+                // Menggunakan FormData untuk menghindari CORS preflight
+                const formDataToSend = new FormData();
+                formDataToSend.append('action', 'save');
+                formDataToSend.append('nama', formData.nama);
+                formDataToSend.append('nip', formData.nip);
+                formDataToSend.append('jabatan', formData.jabatan);
+                formDataToSend.append('tanggal', formData.tanggal);
+                formDataToSend.append('kegiatan', formData.kegiatan);
+                formDataToSend.append('keterangan', formData.keterangan);
+
+                // Untuk save, menggunakan POST dengan FormData
+                // Coba dengan mode cors dulu
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    body: formDataToSend
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const responseText = await response.text();
+                console.log('Save response:', responseText);
+
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.error('JSON Parse Error:', parseError);
+                    console.error('Response text:', responseText);
+                    throw new Error('Invalid JSON response from server');
+                }
+
+                if (result.success) {
+                    showAlert('Data berhasil disimpan!', 'success');
+                    document.getElementById('jurnal-form').reset();
+                    document.getElementById('tanggal').valueAsDate = new Date();
+                    loadData();
+                } else {
+                    showAlert('Gagal menyimpan data: ' + (result.message || 'Terjadi kesalahan'), 'error');
+                }
+            } catch (error) {
+                console.error('Save error:', error);
+                showAlert('Error: ' + error.message, 'error');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Simpan Data';
+            }
+        });
+
+        // Fungsi untuk memuat data
+        async function loadData(bulan = '', tahun = '', nama = '') {
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const dataTable = document.getElementById('data-table');
+            const noData = document.getElementById('no-data');
+            const tableBody = document.getElementById('table-body');
+
+            loadingIndicator.style.display = 'block';
+            dataTable.style.display = 'none';
+            noData.style.display = 'none';
+
+            try {
+                // Menggunakan pendekatan dengan menambahkan parameter ke URL untuk menghindari CORS
+                // Google Apps Script Web App lebih baik dengan GET request
+                let url = SCRIPT_URL + '?action=get';
+                if (bulan) url += '&bulan=' + encodeURIComponent(bulan);
+                if (tahun) url += '&tahun=' + encodeURIComponent(tahun);
+                if (nama) url += '&nama=' + encodeURIComponent(nama);
+
+                // Menggunakan fetch dengan mode 'no-cors' untuk menghindari CORS error
+                // Tapi dengan mode 'no-cors', kita tidak bisa membaca response
+                // Jadi kita gunakan pendekatan dengan menambahkan timestamp untuk cache busting
+                url += '&_=' + Date.now();
+
+                // Coba dengan fetch biasa dulu
+                let response;
+                let responseText;
+
+                try {
+                    response = await fetch(url, {
+                        method: 'GET',
+                        mode: 'cors',
+                        cache: 'no-cache',
+                        credentials: 'omit'
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    responseText = await response.text();
+                } catch (fetchError) {
+                    // Jika fetch gagal karena CORS, gunakan pendekatan dengan iframe atau JSONP
+                    console.warn('Fetch dengan CORS gagal, mencoba pendekatan alternatif...', fetchError);
+
+                    // Gunakan pendekatan dengan menambahkan script tag untuk JSONP
+                    // Tapi untuk sekarang, kita throw error dan minta user untuk memastikan Web App sudah di-deploy dengan benar
+                    throw new Error('CORS error: Pastikan Web App sudah di-deploy dengan "Who has access: Anyone" dan sudah di-redeploy setelah update kode');
+                }
+
+                console.log('Response text:', responseText); // Debug log
+
+                // Try to parse JSON
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.error('JSON Parse Error:', parseError);
+                    console.error('Response text:', responseText);
+                    throw new Error('Invalid JSON response from server');
+                }
+
+                console.log('Parsed result:', result); // Debug log
+
+                if (result.success) {
+                    if (result.data && Array.isArray(result.data) && result.data.length > 0) {
+                        tableBody.innerHTML = '';
+                        result.data.forEach((row, index) => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td>${index + 1}</td>
+                                <td>${row.nama || '-'}</td>
+                                <td>${row.nip || '-'}</td>
+                                <td>${row.jabatan || '-'}</td>
+                                <td>${formatTanggal(row.tanggal)}</td>
+                                <td>${row.kegiatan || '-'}</td>
+                                <td>${row.keterangan || '-'}</td>
+                            `;
+                            tableBody.appendChild(tr);
+                        });
+                        dataTable.style.display = 'table';
+                    } else {
+                        console.log('No data found or empty array');
+                        noData.style.display = 'block';
+                    }
+                } else {
+                    console.error('Server returned error:', result.message);
+                    showAlert('Error: ' + (result.message || 'Gagal memuat data'), 'error');
+                    noData.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Load data error:', error);
+                showAlert('Error memuat data: ' + error.message, 'error');
+                noData.style.display = 'block';
+            } finally {
+                loadingIndicator.style.display = 'none';
+            }
+        }
+
+        // Handle filter
+        document.getElementById('btn-filter').addEventListener('click', function () {
+            const nama = document.getElementById('filter-nama').value.trim();
+            const bulan = document.getElementById('filter-bulan').value;
+            const tahun = document.getElementById('filter-tahun').value;
+            loadData(bulan, tahun, nama);
+        });
+
+        // Handle reset
+        document.getElementById('btn-reset').addEventListener('click', function () {
+            document.getElementById('filter-nama').value = '';
+            document.getElementById('filter-bulan').value = '';
+            document.getElementById('filter-tahun').value = currentYear;
+            loadData();
+        });
+
+        // Handle Enter key pada input nama
+        document.getElementById('filter-nama').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                document.getElementById('btn-filter').click();
+            }
+        });
+
+        // Load data saat halaman dimuat
+        loadData();
+    </script>
+</body>
+
+</html>
